@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Zonas de Entrenamiento - 5K</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .input-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .time-input {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .time-field {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .time-field label {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .time-field input {
+            width: 100px;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1.2em;
+            text-align: center;
+            transition: border-color 0.3s;
+        }
+
+        .time-field input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .user-data {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .user-field {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .user-field label {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .user-field input {
+            width: 120px;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            text-align: center;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-top: 20px;
+            font-weight: 600;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .results {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .zone-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .zone-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .zone-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .zone-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .zone-percent {
+            background: #764ba2;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        .zone-data {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px 0;
+        }
+
+        .data-label {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .data-value {
+            font-weight: bold;
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        .summary {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .summary h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .summary p {
+            font-size: 1.2em;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .time-field input {
+                width: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏃‍♂️ Calculadora de Zonas 5K 🏃‍♀️</h1>
+        
+        <div class="input-section">
+            <div class="form-group">
+                <div class="time-input">
+                    <div class="time-field">
+                        <label>Minutos</label>
+                        <input type="number" id="minutes" min="0" max="60" value="25" placeholder="25">
+                    </div>
+                    <div class="time-field">
+                        <label>Segundos</label>
+                        <input type="number" id="seconds" min="0" max="59" value="0" placeholder="0">
+                    </div>
+                </div>
+                
+                <div class="user-data">
+                    <div class="user-field">
+                        <label>Edad (opcional)</label>
+                        <input type="number" id="age" min="0" max="120" value="35" placeholder="35">
+                    </div>
+                    <div class="user-field">
+                        <label>FC Máxima (opcional)</label>
+                        <input type="number" id="maxHR" min="0" max="250" placeholder="Calcular">
+                    </div>
+                </div>
+                
+                <button onclick="calculateZones()">Calcular Zonas</button>
+            </div>
+        </div>
+
+        <div id="summary" class="summary" style="display: none;">
+            <h2>📊 Resumen de tu Rendimiento</h2>
+            <p>Ritmo 5K: <span id="pace5k"></span> min/km</p>
+            <p>Velocidad: <span id="speed5k"></span> km/h</p>
+            <p>VO2max estimado: <span id="vo2max"></span> ml/kg/min</p>
+        </div>
+
+        <div id="resultsContainer" class="results">
+            <!-- Los resultados se insertarán aquí -->
+        </div>
+    </div>
+
+    <script>
+        function calculateZones() {
+            // Obtener valores de entrada
+            const minutes = parseInt(document.getElementById('minutes').value) || 0;
+            const seconds = parseInt(document.getElementById('seconds').value) || 0;
+            const age = parseInt(document.getElementById('age').value) || 35;
+            const customMaxHR = parseInt(document.getElementById('maxHR').value);
+            
+            // Calcular tiempo total en minutos
+            const totalMinutes = minutes + (seconds / 60);
+            const totalSeconds = (minutes * 60) + seconds;
+            
+            if (totalMinutes <= 0) {
+                alert('Por favor, introduce un tiempo válido');
+                return;
+            }
+            
+            // Calcular ritmo 5K (min/km)
+            const pacePerKm = totalMinutes / 5;
+            const paceMinutes = Math.floor(pacePerKm);
+            const paceSeconds = Math.floor((pacePerKm - paceMinutes) * 60);
+            
+            // Calcular velocidad (km/h)
+            const speed = 60 / pacePerKm;
+            
+            // Calcular VO2max estimado (fórmula simplificada)
+            const vo2max = (totalMinutes <= 30) ? 120 / (totalMinutes / 5) + 5 : 120 / (totalMinutes / 5);
+            
+            // Calcular ritmos por km para diferentes esfuerzos
+            const pace5k = pacePerKm;
+            
+            // Definir zonas de ritmo basadas en el ritmo 5K
+            const paceZones = [
+                { name: 'Zona 1 - Recuperación', percent: '60-70%', min: pace5k * 1.45, max: pace5k * 1.55 },
+                { name: 'Zona 2 - Aeróbico', percent: '70-80%', min: pace5k * 1.30, max: pace5k * 1.44 },
+                { name: 'Zona 3 - Tempo', percent: '80-90%', min: pace5k * 1.15, max: pace5k * 1.29 },
+                { name: 'Zona 4 - Umbral', percent: '90-95%', min: pace5k * 1.05, max: pace5k * 1.14 },
+                { name: 'Zona 5 - VO2max', percent: '95-100%', min: pace5k * 0.95, max: pace5k * 1.04 }
+            ];
+            
+            // Calcular frecuencia cardíaca
+            let maxHR;
+            if (customMaxHR && customMaxHR > 0) {
+                maxHR = customMaxHR;
+            } else {
+                maxHR = 207 - (0.7 * age);
+            }
+            
+            const hrZones = [
+                { name: 'Zona 1 - Recuperación', percent: '50-60%', min: maxHR * 0.5, max: maxHR * 0.6 },
+                { name: 'Zona 2 - Aeróbico', percent: '60-70%', min: maxHR * 0.6, max: maxHR * 0.7 },
+                { name: 'Zona 3 - Tempo', percent: '70-80%', min: maxHR * 0.7, max: maxHR * 0.8 },
+                { name: 'Zona 4 - Umbral', percent: '80-90%', min: maxHR * 0.8, max: maxHR * 0.9 },
+                { name: 'Zona 5 - Máximo', percent: '90-100%', min: maxHR * 0.9, max: maxHR * 1.0 }
+            ];
+            
+            // Calcular zonas de potencia (basadas en ritmo)
+            const powerZones = [
+                { name: 'Zona 1 - Recuperación', percent: '<55%', min: 0, max: Math.round(speed * 3.5) },
+                { name: 'Zona 2 - Aeróbico', percent: '55-75%', min: Math.round(speed * 3.5), max: Math.round(speed * 4.5) },
+                { name: 'Zona 3 - Tempo', percent: '75-90%', min: Math.round(speed * 4.5), max: Math.round(speed * 5.2) },
+                { name: 'Zona 4 - Umbral', percent: '90-105%', min: Math.round(speed * 5.2), max: Math.round(speed * 5.8) },
+                { name: 'Zona 5 - VO2max', percent: '>105%', min: Math.round(speed * 5.8), max: Math.round(speed * 6.5) }
+            ];
+            
+            // Mostrar resumen
+            document.getElementById('summary').style.display = 'block';
+            document.getElementById('pace5k').textContent = `${paceMinutes}:${paceSeconds.toString().padStart(2, '0')}`;
+            document.getElementById('speed5k').textContent = speed.toFixed(1);
+            document.getElementById('vo2max').textContent = vo2max.toFixed(1);
+            
+            // Mostrar resultados
+            const container = document.getElementById('resultsContainer');
+            container.innerHTML = `
+                <div class="zone-card">
+                    <div class="zone-header">
+                        <span class="zone-name">🏃 Ritmo</span>
+                        <span class="zone-percent">min/km</span>
+                    </div>
+                    <div class="zone-data">
+                        ${paceZones.map(zone => `
+                            <div class="data-row">
+                                <span class="data-label">${zone.name} (${zone.percent})</span>
+                                <span class="data-value">${formatPace(zone.min)} - ${formatPace(zone.max)}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                
+                <div class="zone-card">
+                    <div class="zone-header">
+                        <span class="zone-name">❤️ Frecuencia Cardíaca</span>
+                        <span class="zone-percent">lpm</span>
+                    </div>
+                    <div class="zone-data">
+                        <div class="data-row">
+                            <span class="data-label">FC Máxima</span>
+                            <span class="data-value">${Math.round(maxHR)} lpm</span>
+                        </div>
+                        ${hrZones.map(zone => `
+                            <div class="data-row">
+                                <span class="data-label">${zone.name} (${zone.percent})</span>
+                                <span class="data-value">${Math.round(zone.min)} - ${Math.round(zone.max)}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                
+                <div class="zone-card">
+                    <div class="zone-header">
+                        <span class="zone-name">⚡ Potencia</span>
+                        <span class="zone-percent">vatios</span>
+                    </div>
+                    <div class="zone-data">
+                        ${powerZones.map(zone => `
+                            <div class="data-row">
+                                <span class="data-label">${zone.name} (${zone.percent})</span>
+                                <span class="data-value">${zone.min} - ${zone.max}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+        
+        function formatPace(minutes) {
+            const mins = Math.floor(minutes);
+            const secs = Math.floor((minutes - mins) * 60);
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+        
+        // Calcular automáticamente al cargar la página
+        window.onload = calculateZones;
+    </script>
+</body>
+</html>
